@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f9fc">
+    <meta name="description" content="QuickDelivery makes local delivery simple, safe, and reliable. Send packages, meals, groceries, and documents across Chennai.">
+    <title>QuickDelivery — Fast. Safe. Reliable.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: "#102544",
+                        brand: "#1558d6",
+                        orange: "#ff9f35",
+                        paper: "#f7f9fc"
+                    },
+                    boxShadow: {
+                        card: "0 24px 70px rgba(16, 37, 68, 0.12)"
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+        .hero-enter { animation: hero-enter .8s cubic-bezier(.2,.8,.2,1) both; }
+        .hero-enter-delay { animation: hero-enter .8s .15s cubic-bezier(.2,.8,.2,1) both; }
+        .float { animation: float 5s ease-in-out infinite; }
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
+        .reveal.is-visible { opacity: 1; transform: translateY(0); }
+        .service-card { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+        .service-card:hover { transform: translateY(-7px); }
+        @keyframes hero-enter {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+            .reveal { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden bg-white text-ink antialiased">
+    <header class="sticky top-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur-xl">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8" aria-label="Main navigation">
+            <a href="#home" class="flex items-center gap-3" aria-label="QuickDelivery home">
+                <span class="grid h-11 w-11 place-items-center rounded-2xl bg-brand text-white shadow-lg shadow-blue-200/70">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                        <circle cx="7.5" cy="18" r="2" fill="currentColor"/><circle cx="18" cy="18" r="2" fill="currentColor"/>
+                        <path d="M5 10h5M5 13h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span class="text-xl font-black tracking-tight">Quick<span class="text-brand">Delivery</span><span class="text-orange">.</span></span>
+            </a>
+            <div class="hidden items-center gap-8 md:flex">
+                <a class="text-sm font-semibold text-slate-600 transition hover:text-brand" href="#services">Services</a>
+                <a class="text-sm font-semibold text-slate-600 transition hover:text-brand" href="#about">About</a>
+                <a class="text-sm font-semibold text-slate-600 transition hover:text-brand" href="#clients">Who we serve</a>
+                <a class="text-sm font-semibold text-slate-600 transition hover:text-brand" href="#contact">Contact</a>
+            </div>
+            <a href="#contact" class="hidden rounded-full bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-brand md:inline-flex">
+                Book a delivery <span class="ml-2 text-orange" aria-hidden="true">→</span>
+            </a>
+            <button id="menu-button" class="grid h-11 w-11 place-items-center rounded-xl border border-slate-200 text-ink md:hidden" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden border-t border-slate-100 bg-white px-5 py-4 md:hidden">
+            <div class="mx-auto flex max-w-7xl flex-col gap-1">
+                <a class="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-paper" href="#services">Services</a>
+                <a class="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-paper" href="#about">About</a>
+                <a class="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-paper" href="#clients">Who we serve</a>
+                <a class="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-paper" href="#contact">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="relative isolate overflow-hidden bg-paper">
+            <div class="pointer-events-none absolute -right-32 -top-32 -z-10 h-96 w-96 rounded-full bg-blue-200/50 blur-3xl"></div>
+            <div class="pointer-events-none absolute -bottom-40 left-1/4 -z-10 h-96 w-96 rounded-full bg-orange/10 blur-3xl"></div>
+            <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.03fr_.97fr] lg:gap-10 lg:py-24">
+                <div>
+                    <div class="hero-enter inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2 text-sm font-bold text-brand shadow-sm">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
+                            <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+                        </span>
+                        Your neighborhood delivery partner
+                    </div>
+                    <h1 class="hero-enter mt-7 max-w-2xl text-5xl font-black leading-[1.06] tracking-tight sm:text-6xl lg:text-7xl">
+                        We deliver more than <span class="text-brand">packages.</span>
+                    </h1>
+                    <p class="hero-enter-delay mt-6 max-w-xl text-lg leading-8 text-slate-600 sm:text-xl">
+                        We deliver peace of mind. Quick, careful local delivery for the things that keep your day moving.
+                    </p>
+                    <div class="hero-enter-delay mt-9 flex flex-col gap-3 sm:flex-row">
+                        <a href="#contact" class="group inline-flex items-center justify-center rounded-full bg-brand px-7 py-4 font-bold text-white shadow-xl shadow-blue-200/80 transition hover:-translate-y-0.5 hover:bg-blue-700">
+                            Arrange a delivery <span class="ml-3 transition group-hover:translate-x-1" aria-hidden="true">→</span>
+                        </a>
+                        <a href="#services" class="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-7 py-4 font-bold text-ink transition hover:border-brand hover:text-brand">
+                            Explore our services
+                        </a>
+                    </div>
+                    <div class="hero-enter-delay mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold text-slate-600">
+                        <span class="flex items-center gap-2"><span class="text-emerald-500" aria-hidden="true">✓</span> Fast &amp; reliable</span>
+                        <span class="flex items-center gap-2"><span class="text-emerald-500" aria-hidden="true">✓</span> Handled with care</span>
+                        <span class="flex items-center gap-2"><span class="text-emerald-500" aria-hidden="true">✓</span> Proudly local</span>
+                    </div>
+                </div>
+                <div class="hero-enter-delay relative mx-auto w-full max-w-xl lg:max-w-none">
+                    <div class="absolute -right-4 -top-5 h-32 w-32 rounded-full border-[18px] border-orange/20 sm:-right-7 sm:-top-8 sm:h-44 sm:w-44"></div>
+                    <div class="absolute -bottom-7 -left-6 h-40 w-40 rounded-full bg-brand/10 blur-2xl"></div>
+                    <img src="assets/images/home.png" alt="QuickDelivery courier ready to deliver a package" class="relative aspect-[1.08/1] w-full rounded-[2rem] object-cover object-[22%_center] shadow-card ring-8 ring-white sm:rounded-[2.5rem]">
+                    <div class="float absolute -bottom-6 left-4 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-card sm:bottom-8 sm:-left-8">
+                        <span class="grid h-12 w-12 place-items-center rounded-xl bg-orange/10 text-2xl" aria-hidden="true">📦</span>
+                        <span><span class="block text-sm font-extrabold">Safe in our hands</span><span class="mt-1 block text-xs text-slate-500">Care at every step</span></span>
+                    </div>
+                    <div class="absolute -right-2 top-8 hidden rounded-2xl bg-white px-4 py-3 shadow-card sm:block">
+                        <p class="text-xs font-semibold text-slate-500">Local delivery</p>
+                        <p class="mt-1 text-sm font-extrabold text-brand">Made simple <span class="text-orange">✦</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="border-y border-slate-100 bg-white">
+            <div class="mx-auto grid max-w-7xl gap-5 px-5 py-7 sm:grid-cols-3 sm:px-8">
+                <div class="flex items-center gap-4 sm:justify-center">
+                    <span class="grid h-12 w-12 place-items-center rounded-2xl bg-blue-50 text-brand" aria-hidden="true">
+                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none"><path d="M12 7v5l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <div><p class="font-extrabold">On your schedule</p><p class="mt-1 text-sm text-slate-500">Convenient pickup and delivery</p></div>
+                </div>
+                <div class="flex items-center gap-4 sm:justify-center">
+                    <span class="grid h-12 w-12 place-items-center rounded-2xl bg-orange/10 text-orange" aria-hidden="true">
+                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none"><path d="m12 3 8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <div><p class="font-extrabold">Handled with care</p><p class="mt-1 text-sm text-slate-500">Every order matters to us</p></div>
+                </div>
+                <div class="flex items-center gap-4 sm:justify-center">
+                    <span class="grid h-12 w-12 place-items-center rounded-2xl bg-emerald-50 text-emerald-600" aria-hidden="true">
+                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>
+                    </span>
+                    <div><p class="font-extrabold">Proudly local</p><p class="mt-1 text-sm text-slate-500">Serving Chennai, Tamil Nadu</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="scroll-mt-24 py-20 sm:py-24">
+            <div class="mx-auto max-w-7xl px-5 sm:px-8">
+                <div class="reveal mx-auto max-w-2xl text-center">
+                    <p class="text-sm font-extrabold uppercase tracking-[.2em] text-brand">Our services</p>
+                    <h2 class="mt-4 text-3xl font-black tracking-tight sm:text-5xl">From here to there, <span class="text-brand">we've got it.</span></h2>
+                    <p class="mt-5 text-lg leading-8 text-slate-600">Everyday delivery made easier for you, your family, and your business.</p>
+                </div>
+                <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                    <article class="reveal service-card rounded-3xl border border-slate-200 bg-white p-7 hover:border-blue-200 hover:shadow-card">
+                        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-blue-50 text-2xl" aria-hidden="true">📦</span>
+                        <h3 class="mt-6 text-xl font-extrabold">Package delivery</h3>
+                        <p class="mt-3 leading-7 text-slate-600">Gifts, personal parcels, and online orders delivered carefully to the doorstep.</p>
+                        <a href="#contact" class="mt-5 inline-flex items-center font-bold text-brand">Send a package <span class="ml-2" aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="reveal service-card rounded-3xl border border-slate-200 bg-white p-7 hover:border-orange/40 hover:shadow-card">
+                        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-orange/10 text-2xl" aria-hidden="true">🍱</span>
+                        <h3 class="mt-6 text-xl font-extrabold">Food delivery</h3>
+                        <p class="mt-3 leading-7 text-slate-600">Restaurant favorites brought to your door with convenience and care.</p>
+                        <a href="#contact" class="mt-5 inline-flex items-center font-bold text-brand">Deliver a meal <span class="ml-2" aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="reveal service-card rounded-3xl border border-slate-200 bg-white p-7 hover:border-emerald-200 hover:shadow-card">
+                        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-emerald-50 text-2xl" aria-hidden="true">🛍️</span>
+                        <h3 class="mt-6 text-xl font-extrabold">Grocery delivery</h3>
+                        <p class="mt-3 leading-7 text-slate-600">Daily essentials picked up from your local store and brought home.</p>
+                        <a href="#contact" class="mt-5 inline-flex items-center font-bold text-brand">Get groceries <span class="ml-2" aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="reveal service-card rounded-3xl border border-slate-200 bg-white p-7 hover:border-violet-200 hover:shadow-card">
+                        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-violet-50 text-2xl" aria-hidden="true">✉️</span>
+                        <h3 class="mt-6 text-xl font-extrabold">Documents &amp; more</h3>
+                        <p class="mt-3 leading-7 text-slate-600">Important paperwork and door-to-door deliveries, handled dependably.</p>
+                        <a href="#contact" class="mt-5 inline-flex items-center font-bold text-brand">Send with care <span class="ml-2" aria-hidden="true">→</span></a>
+                    </article>
+                </div>
+                <div class="reveal mt-10 overflow-hidden rounded-3xl bg-paper">
+                    <img src="assets/images/services.png" alt="QuickDelivery package, food, grocery, and document delivery services" class="max-h-80 w-full object-cover object-center">
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="scroll-mt-24 overflow-hidden bg-paper py-20 sm:py-24">
+            <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
+                <div class="reveal relative">
+                    <img src="assets/images/about.png" alt="A package protected and ready for safe delivery" class="w-full rounded-[2rem] shadow-card">
+                    <div class="absolute -bottom-5 right-4 rounded-2xl bg-white px-5 py-4 shadow-card sm:right-8">
+                        <p class="text-sm font-bold text-slate-500">Our promise</p>
+                        <p class="mt-1 font-extrabold">Fast. Safe. Reliable.</p>
+                    </div>
+                </div>
+                <div class="reveal pt-4 lg:pt-0">
+                    <p class="text-sm font-extrabold uppercase tracking-[.2em] text-brand">About QuickDelivery</p>
+                    <h2 class="mt-4 text-3xl font-black leading-tight tracking-tight sm:text-5xl">Good delivery is built on <span class="text-brand">trust.</span></h2>
+                    <p class="mt-6 text-lg leading-8 text-slate-600">QuickDelivery is a local delivery service helping individuals, shops, restaurants, and small businesses move the things that matter.</p>
+                    <p class="mt-4 leading-7 text-slate-600">We believe delivery should feel simple. Our team focuses on careful handling, friendly customer support, affordable service, and getting every order to the right destination.</p>
+                    <a href="#contact" class="mt-8 inline-flex items-center rounded-full bg-ink px-6 py-3.5 font-bold text-white transition hover:bg-brand">Talk to our team <span class="ml-3 text-orange" aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 sm:py-24">
+            <div class="mx-auto max-w-7xl px-5 sm:px-8">
+                <div class="reveal mx-auto max-w-2xl text-center">
+                    <p class="text-sm font-extrabold uppercase tracking-[.2em] text-brand">How it works</p>
+                    <h2 class="mt-4 text-3xl font-black tracking-tight sm:text-5xl">Three easy steps. <span class="text-brand">That's it.</span></h2>
+                    <p class="mt-5 text-lg text-slate-600">No complicated process. Just a helpful local delivery from start to finish.</p>
+                </div>
+                <div class="relative mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+                    <div class="absolute left-[17%] right-[17%] top-8 hidden border-t-2 border-dashed border-blue-200 md:block"></div>
+                    <article class="reveal relative text-center">
+                        <span class="relative mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-brand text-xl font-black text-white shadow-lg shadow-blue-200">01</span>
+                        <h3 class="mt-6 text-xl font-extrabold">Tell us what you need</h3>
+                        <p class="mx-auto mt-3 max-w-xs leading-7 text-slate-600">Call or email our team with your pickup and delivery details.</p>
+                    </article>
+                    <article class="reveal relative text-center">
+                        <span class="relative mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-brand text-xl font-black text-white shadow-lg shadow-blue-200">02</span>
+                        <h3 class="mt-6 text-xl font-extrabold">We pick it up</h3>
+                        <p class="mx-auto mt-3 max-w-xs leading-7 text-slate-600">Our team collects your order and handles it with care.</p>
+                    </article>
+                    <article class="reveal relative text-center">
+                        <span class="relative mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-brand text-xl font-black text-white shadow-lg shadow-blue-200">03</span>
+                        <h3 class="mt-6 text-xl font-extrabold">It reaches its destination</h3>
+                        <p class="mx-auto mt-3 max-w-xs leading-7 text-slate-600">Your delivery arrives at the right place, ready to enjoy.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="clients" class="scroll-mt-24 overflow-hidden bg-ink py-20 text-white sm:py-24">
+            <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
+                <div class="reveal">
+                    <p class="text-sm font-extrabold uppercase tracking-[.2em] text-blue-300">Who we serve</p>
+                    <h2 class="mt-4 text-3xl font-black tracking-tight sm:text-5xl">Local deliveries for the people who make our <span class="text-blue-300">community.</span></h2>
+                    <p class="mt-6 text-lg leading-8 text-slate-300">From a one-time parcel to daily business orders, we're here to make delivery one less thing to worry about.</p>
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <span class="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold">Individuals &amp; families</span>
+                        <span class="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold">Local shops</span>
+                        <span class="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold">Restaurants</span>
+                        <span class="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold">Small businesses</span>
+                    </div>
+                    <a href="#contact" class="mt-9 inline-flex items-center rounded-full bg-orange px-6 py-3.5 font-extrabold text-ink transition hover:bg-orange-300">Let's work together <span class="ml-3" aria-hidden="true">→</span></a>
+                </div>
+                <img class="reveal w-full rounded-[2rem] shadow-2xl" src="assets/images/client.png" alt="QuickDelivery serving local shops, restaurants, and individuals">
+            </div>
+        </section>
+
+        <section id="contact" class="scroll-mt-24 py-20 sm:py-24">
+            <div class="mx-auto max-w-7xl px-5 sm:px-8">
+                <div class="reveal grid overflow-hidden rounded-[2rem] bg-paper shadow-card lg:grid-cols-2">
+                    <div class="p-8 sm:p-12 lg:p-14">
+                        <p class="text-sm font-extrabold uppercase tracking-[.2em] text-brand">Let's get moving</p>
+                        <h2 class="mt-4 text-3xl font-black tracking-tight sm:text-5xl">Need something delivered?</h2>
+                        <p class="mt-5 max-w-lg text-lg leading-8 text-slate-600">We're always happy to help. Reach out to our friendly team and let's find the right delivery solution for you.</p>
+                        <div class="mt-9 space-y-4">
+                            <a href="tel:+919876543210" class="flex items-center gap-4 rounded-2xl bg-white p-4 transition hover:shadow-md">
+                                <span class="grid h-12 w-12 place-items-center rounded-xl bg-blue-50 text-brand" aria-hidden="true">☎</span>
+                                <span><span class="block text-sm font-semibold text-slate-500">Call us</span><span class="mt-1 block font-extrabold">+91 98765 43210</span></span>
+                            </a>
+                            <a href="mailto:quickdelivery@example.com" class="flex items-center gap-4 rounded-2xl bg-white p-4 transition hover:shadow-md">
+                                <span class="grid h-12 w-12 place-items-center rounded-xl bg-orange/10 text-orange" aria-hidden="true">✉</span>
+                                <span><span class="block text-sm font-semibold text-slate-500">Email us</span><span class="mt-1 block break-all font-extrabold">quickdelivery@example.com</span></span>
+                            </a>
+                            <div class="flex items-center gap-4 rounded-2xl bg-white p-4">
+                                <span class="grid h-12 w-12 place-items-center rounded-xl bg-emerald-50 text-emerald-600" aria-hidden="true">⌖</span>
+                                <span><span class="block text-sm font-semibold text-slate-500">Based in</span><span class="mt-1 block font-extrabold">Chennai, Tamil Nadu</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative min-h-72 lg:min-h-full">
+                        <img src="assets/images/contact.png" alt="Get in touch with the QuickDelivery team" class="absolute inset-0 h-full w-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-950 text-slate-300">
+        <div class="mx-auto flex max-w-7xl flex-col gap-7 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between">
+            <a href="#home" class="flex items-center gap-3 text-white" aria-label="QuickDelivery home">
+                <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.5" cy="18" r="2" fill="currentColor"/><circle cx="18" cy="18" r="2" fill="currentColor"/></svg>
+                </span>
+                <span class="text-lg font-extrabold">QuickDelivery<span class="text-orange">.</span></span>
+            </a>
+            <p class="text-sm text-slate-400">Local deliveries, made with care in Chennai.</p>
+            <div class="flex gap-5 text-sm font-semibold">
+                <a href="#services" class="transition hover:text-white">Services</a>
+                <a href="#about" class="transition hover:text-white">About</a>
+                <a href="#contact" class="transition hover:text-white">Contact</a>
+            </div>
+        </div>
+        <div class="border-t border-white/10">
+            <p class="mx-auto max-w-7xl px-5 py-5 text-xs text-slate-500 sm:px-8">© <span id="current-year">2026</span> QuickDelivery. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuButton = document.getElementById("menu-button");
+        const mobileMenu = document.getElementById("mobile-menu");
+
+        menuButton.addEventListener("click", function () {
+            const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+            menuButton.setAttribute("aria-expanded", String(!isExpanded));
+            menuButton.setAttribute("aria-label", isExpanded ? "Open navigation menu" : "Close navigation menu");
+            mobileMenu.classList.toggle("hidden", isExpanded);
+        });
+
+        mobileMenu.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                menuButton.setAttribute("aria-expanded", "false");
+                menuButton.setAttribute("aria-label", "Open navigation menu");
+                mobileMenu.classList.add("hidden");
+            });
+        });
+
+        document.getElementById("current-year").textContent = new Date().getFullYear();
+
+        if ("IntersectionObserver" in window) {
+            const revealObserver = new IntersectionObserver(function (entries, observer) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            document.querySelectorAll(".reveal").forEach(function (element) {
+                revealObserver.observe(element);
+            });
+        } else {
+            document.querySelectorAll(".reveal").forEach(function (element) {
+                element.classList.add("is-visible");
+            });
+        }
+    </script>
+</body>
+</html>
