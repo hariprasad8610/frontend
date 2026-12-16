@@ -1,0 +1,14 @@
+body{
+    background-color: gray;
+    font-family: Arial, sans-serif;
+}
+.card{
+    background-color: beige;
+    width: 600px;
+    height: 600px;
+    padding: 10px;
+    border: 10px solid black;
+    margin: 10px;
+    overflow: auto;
+    text-align: center;
+}
