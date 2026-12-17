@@ -1,0 +1,41 @@
+*{
+    margin: 0px;
+    padding: opx;
+    box-sizing: border-box;
+}
+
+.parent{
+    padding: 20px;
+    background-color: aliceblue;
+}
+
+.design{
+    background-color: gray;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo{
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    gap: 20px;
+}
+
+.link{
+    display: flex;
+    gap: 15px;
+}
+
+
+.cart{
+    text-decoration: none;
+
+}
+
+.cart{
+    text-decoration: none;
+}
+
