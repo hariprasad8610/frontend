@@ -1,0 +1,52 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+.gparent{
+    padding: 20px;
+}
+
+.parent{
+    background-color: lightgray;
+    height: 100px;
+    display: flex;
+    justify-content: space-between;
+}
+.logo{
+   
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.login{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.parentone{
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.imgs{
+    width: 100%;
+}
+
+.rows{
+    padding: 20px;
+}
+.parenttwo{
+    padding: 10px;
+}
+
+img{
+    width: 300px;
+    padding: 10px;
+}
